@@ -1,0 +1,11 @@
+node_modules
+.git
+config.json
+config.local.json
+native/enet
+native/lib
+native/build
+examples/*.exe
+*.exe
+*.log
+coverage

@@ -1,0 +1,22 @@
+// Minimal NVGT ENet echo server used by the bridge's end-to-end test.
+// It echoes every received packet back on the same channel, reliably.
+
+const uint16 PORT = 12345;
+const uint8 CHANNELS = 8;
+const uint16 MAX_PEERS = 32;
+
+void main() {
+	network server;
+	if (!server.setup_server(PORT, CHANNELS, MAX_PEERS)) {
+		alert("nvgt-js test server", "setup_server failed: " + get_last_error());
+		return;
+	}
+	while (true) {
+		wait(5);
+		const network_event@ ev = server.request();
+		if (ev is null) continue;
+		if (ev.type == event_receive) {
+			server.send(ev.peer_id, ev.message, ev.channel, true);
+		}
+	}
+}

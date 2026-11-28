@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+config.local.json
+config.json
+native/build/
+native/enet/
+native/lib/
+examples/*.exe
+*.exe
+.DS_Store
+Thumbs.db

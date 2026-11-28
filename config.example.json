@@ -1,0 +1,38 @@
+{
+  "logLevel": "info",
+  "ws": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "path": "/play",
+    "maxPayload": 65536,
+    "origins": ["http://localhost:8080", "http://127.0.0.1:8080"],
+    "allowMissingOrigin": true,
+    "trustProxy": false,
+    "staticDir": "web"
+  },
+  "auth": {
+    "mode": "none"
+  },
+  "limits": {
+    "maxSessions": 100,
+    "maxSessionsPerIp": 5,
+    "framesPerSecond": 200,
+    "bytesPerSecond": 262144,
+    "wsHighWater": 262144,
+    "wsHardLimit": 1048576,
+    "wsHardLimitMs": 5000,
+    "upstreamHighWater": 65536,
+    "upstreamHardLimit": 1048576,
+    "helloTimeoutMs": 5000,
+    "closeGraceMs": 3000
+  },
+  "upstreams": {
+    "main": {
+      "host": "127.0.0.1",
+      "port": 12345,
+      "channels": 8,
+      "maxSessions": 32,
+      "connectTimeoutMs": 10000
+    }
+  }
+}
