@@ -240,9 +240,6 @@ export class Session {
     const payload = packet.data;
     const length = payload.length;
 
-    this.stats.bytesOut += length;
-    this.noteOutbound(length);
-
     if (this.ws.bufferedAmount > this.config.limits.wsHardLimit) {
       if (!this.wsHardSince) this.wsHardSince = Date.now();
       if (Date.now() - this.wsHardSince >= this.config.limits.wsHardLimitMs) {
@@ -261,6 +258,9 @@ export class Session {
     if (!reliable && this.outbound.bytes > this.config.limits.upstreamHighWater) {
       return;
     }
+
+    this.stats.bytesOut += length;
+    this.noteOutbound(length);
 
     const frame = encodeDataFrame({ channel, payload, reliable: false });
     this.ws.send(frame, { binary: true }, (error) => {
